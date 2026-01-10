@@ -3,11 +3,7 @@ login_counts = {}
 
 filename = "logs.txt"
 
-try:
-    file = open(filename, "r")
-except:
-    print("Error: could not open file")
-    exit()
+file = open(filename, "r")
 
 for line in file:
     line = line.strip()
