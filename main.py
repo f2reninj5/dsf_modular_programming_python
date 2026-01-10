@@ -1,9 +1,24 @@
+import re
+
+
+def parse_username(part: str) -> str:
+    return part.replace(" ", "").lower()
+
+
+def parse_timestamp(part: str) -> str | None:
+    part = part.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", part):
+        return part
+    else:
+        return None
+
+
 user_actions = {}
 login_counts = {}
 
 filename = "logs.txt"
-
 file = open(filename, "r")
+
 
 for line in file:
     line = line.strip()
@@ -21,13 +36,10 @@ for line in file:
     action = parts[1].strip()
     timestamp = parts[2].strip()
 
-    # Username normalisation
-    username = username.lower()
-    if " " in username:
-        username = username.replace(" ", "")
+    username = parse_username(username)
+    timestamp = parse_timestamp(timestamp)
 
-    # Timestamp validation
-    if len(timestamp) < 10 or "-" not in timestamp:
+    if timestamp is None:
         continue
 
     # Track actions
