@@ -1,3 +1,5 @@
+import re
+
 user_actions = {}
 login_counts = {}
 
@@ -9,37 +11,46 @@ except:
     print("Error: could not open file")
     exit()
 
+
+def parse_timestamp(timestamp: str) -> str | None:
+    regex = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}"
+    return re.fullmatch(regex, timestamp)
+
+
 for line in file:
     line = line.strip()
 
-    if line != "":
-        # Basic validation
-        if "|" in line:
-            parts = line.split("|")
+    if not "|" in line:
+        continue
 
-            if len(parts) == 3:
-                username = parts[0].strip()
-                action = parts[1].strip()
-                timestamp = parts[2].strip()
+    parts = line.split("|")
 
-                # Username normalisation
-                username = username.lower()
-                if " " in username:
-                    username = username.replace(" ", "")
+    if len(parts) != 3:
+        continue
 
-                # Timestamp validation
-                if len(timestamp) >= 10 and "-" in timestamp:
-                    # Track actions
-                    if username not in user_actions:
-                        user_actions[username] = []
+    username = parts[0].strip()
+    action = parts[1].strip()
+    timestamp = parts[2].strip()
 
-                    user_actions[username].append(action)
+    # Username normalisation
+    username = username.lower().replace(" ", "")
 
-                    # Track logins separately
-                    if action == "LOGIN":
-                        if username not in login_counts:
-                            login_counts[username] = 0
-                        login_counts[username] += 1
+    # Timestamp validation
+    timestamp = parse_timestamp(timestamp)
+    if timestamp is None:
+        continue
+
+    # Track actions
+    if username not in user_actions:
+        user_actions[username] = []
+
+    user_actions[username].append(action)
+
+    # Track logins separately
+    if action == "LOGIN":
+        if username not in login_counts:
+            login_counts[username] = 0
+        login_counts[username] += 1
 
 file.close()
 
