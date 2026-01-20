@@ -30,6 +30,23 @@ class Log:
         self.timestamp = timestamp
 
 
+def parse_line(line: str) -> Log | None:
+    line = line.strip()
+    parts = line.split("|")
+
+    if len(parts) != 3:
+        return None
+
+    username = parse_username(parts[0])
+    action = parse_action(parts[1])
+    timestamp = parse_timestamp(parts[2])
+
+    if timestamp is None or action is None:
+        return None
+
+    return Log(username, action, timestamp)
+
+
 user_actions = {}
 login_counts = {}
 
@@ -38,24 +55,6 @@ file = open(filename, "r")
 
 
 for line in file:
-    line = line.strip()
-
-    # Basic validation
-    if "|" not in line:
-        continue
-
-    parts = line.split("|")
-
-    if len(parts) != 3:
-        continue
-
-    username = parse_username(parts[0])
-    action = parse_action(parts[1])
-    timestamp = parse_timestamp(parts[2])
-
-    if timestamp is None or action is None:
-        continue
-
     # Track actions
     if username not in user_actions:
         user_actions[username] = []
