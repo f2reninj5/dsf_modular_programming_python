@@ -47,25 +47,15 @@ def parse_line(line: str) -> Log | None:
     return Log(username, action, timestamp)
 
 
-user_actions = {}
-login_counts = {}
-
 filename = "logs.txt"
 file = open(filename, "r")
+logs: list[Log] = []
 
 
 for line in file:
-    # Track actions
-    if username not in user_actions:
-        user_actions[username] = []
-
-    user_actions[username].append(action)
-
-    # Track logins separately
-    if action == "LOGIN":
-        if username not in login_counts:
-            login_counts[username] = 0
-        login_counts[username] += 1
+    log = parse_line(line)
+    if log is not None:
+        logs.append(log)
 
 file.close()
 
