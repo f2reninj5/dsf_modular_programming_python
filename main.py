@@ -67,14 +67,14 @@ def parse_file(filename: str) -> dict[str, list[Log]]:
     return logs
 
 
-# Analyse results
-suspicious_users = []
+logs = parse_file("logs.txt")
 
-for user in login_counts:
-    if login_counts[user] > 3:
-        suspicious_users.append(user)
+suspicious_users = [
+    username
+    for username, log in logs.items()
+    if len([log for log in logs[username] if log.action == "LOGIN"]) > 3
+]
 
-# Output summary
 print("Suspicious users:", suspicious_users)
 
 # Action breakdown
