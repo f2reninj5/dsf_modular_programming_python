@@ -42,13 +42,9 @@ for line in file:
     if len(parts) != 3:
         continue
 
-    username = parts[0].strip()
-    action = parts[1].strip()
-    timestamp = parts[2].strip()
-
-    username = parse_username(username)
-    timestamp = parse_timestamp(timestamp)
-    action = parse_action(action)
+    username = parse_username(parts[0])
+    action = parse_action(parts[1])
+    timestamp = parse_timestamp(parts[2])
 
     if timestamp is None or action is None:
         continue
