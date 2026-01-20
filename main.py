@@ -23,6 +23,13 @@ def parse_action(part: str) -> str | None:
         return None
 
 
+class Log:
+    def __init__(self, username: str, action: str, timestamp: str) -> None:
+        self.username = username
+        self.action = action
+        self.timestamp = timestamp
+
+
 user_actions = {}
 login_counts = {}
 
