@@ -67,18 +67,25 @@ def parse_file(filename: str) -> dict[str, list[Log]]:
     return logs
 
 
-logs = parse_file("logs.txt")
+def main() -> None:
+    logs = parse_file("logs.txt")
 
-suspicious_users = [
-    username
-    for username, log in logs.items()
-    if len([log for log in logs[username] if log.action == "LOGIN"]) > 3
-]
+    suspicious_users = [
+        username
+        for username, log in logs.items()
+        if len([log for log in logs[username] if log.action == "LOGIN"]) > 3
+    ]
 
-print("Suspicious users:", suspicious_users)
+    print("Suspicious users:", suspicious_users)
 
-for username in sorted(logs.keys()):
-    download_count = len([log for log in logs[username] if log.action == "DOWNLOAD"])
-    upload_count = len([log for log in logs[username] if log.action == "UPLOAD"])
+    for username in sorted(logs.keys()):
+        download_count = len(
+            [log for log in logs[username] if log.action == "DOWNLOAD"]
+        )
+        upload_count = len([log for log in logs[username] if log.action == "UPLOAD"])
 
-    print(f"{username + ":":<10} {download_count}↓ {upload_count}↑")
+        print(f"{username + ":":<10} {download_count}↓ {upload_count}↑")
+
+
+if __name__ == "__main__":
+    main()
