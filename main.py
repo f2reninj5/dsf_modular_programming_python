@@ -77,20 +77,12 @@ suspicious_users = [
 
 print("Suspicious users:", suspicious_users)
 
-# Action breakdown
-for user in sorted(user_actions):
-    actions = user_actions[user]
-    download_count = 0
-    upload_count = 0
-
-    for a in actions:
-        if a == "DOWNLOAD":
-            download_count += 1
-        elif a == "UPLOAD":
-            upload_count += 1
+for username in sorted(logs.keys()):
+    download_count = len([log for log in logs[username] if log.action == "DOWNLOAD"])
+    upload_count = len([log for log in logs[username] if log.action == "UPLOAD"])
 
     print(
-        (user + ":").ljust(10),
+        (username + ":").ljust(10),
         str(download_count) + "↓",
         str(upload_count) + "↑",
     )
