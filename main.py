@@ -47,17 +47,13 @@ def parse_line(line: str) -> Log | None:
     return Log(username, action, timestamp)
 
 
-filename = "logs.txt"
-file = open(filename, "r")
-logs: list[Log] = []
+def parse_file(filename: str) -> list[Log]:
+    file = open(filename, "r")
+    logs = [parse_line(line) for line in file]
+    file.close()
 
+    return [log for log in logs if log is not None]
 
-for line in file:
-    log = parse_line(line)
-    if log is not None:
-        logs.append(log)
-
-file.close()
 
 # Analyse results
 suspicious_users = []
