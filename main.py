@@ -1,5 +1,7 @@
 import re
 
+actions = {"LOGIN", "DOWNLOAD", "UPLOAD"}
+
 
 def parse_username(part: str) -> str:
     return part.replace(" ", "").lower()
@@ -8,6 +10,14 @@ def parse_username(part: str) -> str:
 def parse_timestamp(part: str) -> str | None:
     part = part.strip()
     if re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", part):
+        return part
+    else:
+        return None
+
+
+def parse_action(part: str) -> str | None:
+    part = part.strip().upper()
+    if part in actions:
         return part
     else:
         return None
@@ -38,8 +48,9 @@ for line in file:
 
     username = parse_username(username)
     timestamp = parse_timestamp(timestamp)
+    action = parse_action(action)
 
-    if timestamp is None:
+    if timestamp is None or action is None:
         continue
 
     # Track actions
