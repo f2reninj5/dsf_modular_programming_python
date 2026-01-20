@@ -81,8 +81,4 @@ for username in sorted(logs.keys()):
     download_count = len([log for log in logs[username] if log.action == "DOWNLOAD"])
     upload_count = len([log for log in logs[username] if log.action == "UPLOAD"])
 
-    print(
-        (username + ":").ljust(10),
-        str(download_count) + "↓",
-        str(upload_count) + "↑",
-    )
+    print(f"{username + ":":<10} {download_count}↓ {upload_count}↑")
