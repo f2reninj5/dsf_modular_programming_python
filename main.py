@@ -47,12 +47,24 @@ def parse_line(line: str) -> Log | None:
     return Log(username, action, timestamp)
 
 
-def parse_file(filename: str) -> list[Log]:
+def parse_file(filename: str) -> dict[str, list[Log]]:
     file = open(filename, "r")
-    logs = [parse_line(line) for line in file]
+    logs = {}
+
+    for line in file:
+        log = parse_line(line)
+
+        if log is None:
+            continue
+
+        if log.username not in logs:
+            logs[log.username] = []
+
+        logs[log.username].append(log)
+
     file.close()
 
-    return [log for log in logs if log is not None]
+    return logs
 
 
 # Analyse results
